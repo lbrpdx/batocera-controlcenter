@@ -2,9 +2,14 @@
 
 A flexible, XML-driven control panel for Batocera that provides an on-screen interface for system configuration and control. Works on both X11 and Wayland (labwc) with gamepad, touchscreen and keyboard support
 
-![Batocera Control Center](controlcenter-screenshot.png)
+## THIS GITHUB REPO IS NOW OBSOLETE
+
+Starting with **Batocera 45**, the Control Center is now natively integrated into **Batocera-EmulationStation**. This repository stays open for the time being, as the formatting documentation is still relevant (for now). All new features and bug fixes will be handled through [Batocera-ES Github repo](https://github.com/batocera-linux/batocera-emulationstation)
+
 
 ## Features
+
+![Batocera Control Center](controlcenter-screenshot.png)
 
 - **Cross-platform**: Works on X11 and Wayland (labwc)
 - **Multiple input methods**: Keyboard, mouse, touchscreen, and gamepad (via evdev)

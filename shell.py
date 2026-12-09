@@ -480,8 +480,48 @@ def select_monitor(display: Gdk.Display, screen_arg: str | None = None) -> Gdk.M
                         return mon
                 except Exception:
                     pass
-        # Wayland without get_connector(): map output name to monitor index
-        # via the compositor's connected-output list (compositor order).
+
+        # If not, use wlr-randr
+        try:
+            import json
+
+            result = subprocess.run(
+                ["wlr-randr", "--json"],
+                capture_output=True,
+                text=True,
+                timeout=2
+            )
+
+            if result.returncode == 0:
+                outputs = json.loads(result.stdout)
+
+                for output in outputs:
+                    if not output.get("enabled"):
+                        continue
+
+                    if output.get("name") != name:
+                        continue
+
+                    position = output["position"]
+                    x, y = position["x"], position["y"]
+
+                    matches = []
+
+                    for i in range(n):
+                        monitor = display.get_monitor(i)
+                        geo = monitor.get_geometry()
+
+                        if (geo.x, geo.y) == (x, y):
+                            matches.append(monitor)
+
+                    if len(matches) == 1:
+                        return matches[0]
+
+        except Exception:
+            pass
+
+        # Fallback: Wayland without get_connector(): map output name to monitor
+        # index via the compositor's connected-output list (compositor order).
         names = _wayland_output_names(n)
         if name in names and names.index(name) < n:
             return display.get_monitor(names.index(name))
